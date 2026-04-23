@@ -1,0 +1,50 @@
+# ─────────────────────────────────────────────────────────────
+# Netlify configuration — Dashboard CAEM frontend
+# ─────────────────────────────────────────────────────────────
+[build]
+  publish = "."
+  # Sin build step: archivos estáticos puros (HTML/CSS/JS).
+  command = ""
+
+# Headers de seguridad y caché
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# ─────────────────────────────────────────────────────────────
+# PROXY al backend
+# ─────────────────────────────────────────────────────────────
+# Cuando el backend esté desplegado, reemplaza la URL de destino
+# (https://TU-BACKEND.example.com) por la URL pública real del API.
+# Esto evita problemas de CORS porque el navegador hablará SOLO con
+# https://tu-sitio.netlify.app/api/*  y Netlify proxea al backend.
+[[redirects]]
+  from = "/api/*"
+  to = "https://TU-BACKEND.example.com/api/:splat"
+  status = 200
+  force = true
+
+# SPA fallback (no estrictamente necesario aquí, pero seguro)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard CAEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="divider-top"></div>
+      <div class="chevrons">»</div>
+      <div class="nav-stack">
+        <div class="nav-btn active" aria-label="Inicio">
+          <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"></path><path d="M6.5 9.5V20h11V9.5"></path></svg>
+        </div>
+        <div class="nav-btn" aria-label="Tabla">
+          <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"></rect><path d="M5 10.5h14M10.5 5v14"></path></svg>
+        </div>
+      </div>
+      <div class="help">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9.2a2.7 2.7 0 1 1 4.3 2.2c-.8.6-1.4 1-1.4 2.1"></path><path d="M12 17h.01"></path></svg>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ── -->
+    <main class="content">
+
+      <!-- Topbar -->
+      <div class="topbar">
+        <div class="title">
+          <h1>Dashboard</h1>
+          <p>Métricas de oficios de CAEM</p>
+        </div>
+        <div class="filters">
+          <div class="filter-btn" id="btn-month">
+            <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"></rect><path d="M8 3v4M16 3v4M4 10h16"></path></svg>
+            <span id="month-label">Todos</span>
+            <div class="month-dropdown" id="month-dropdown"></div>
+          </div>
+          <div class="filter-btn" id="btn-bancos">
+            <svg viewBox="0 0 24 24"><path d="M3 20h18"></path><path d="M5 20V9h14v11"></path><path d="M9 20v-6h6v6"></path><path d="M4 9l8-5 8 5"></path></svg>
+            <span id="banco-label">Bancos</span>
+            <div class="filter-dropdown" id="banco-dropdown"></div>
+          </div>
+          <div class="filter-btn" id="btn-entidades">
+            <svg viewBox="0 0 24 24"><path d="M3 20h18"></path><path d="M5 20V9h14v11"></path><path d="M9 20v-6h6v6"></path><path d="M4 9l8-5 8 5"></path></svg>
+            <span id="entidad-label">Entidades</span>
+            <div class="filter-dropdown" id="entidad-dropdown"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ Grid ══ -->
+      <section class="grid">
+
+        <!-- ── c1: Total oficios ── -->
+        <div class="card metric c1 subtle-border">
+          <div class="label">Total oficios</div>
+          <div class="value label-num" id="kpi-total">—</div>
+          <div class="delta"><span id="kpi-total-change">—</span></div>
+        </div>
+
+        <!-- ── c2: Embargos ── -->
+        <div class="card metric c2 subtle-border">
+          <div class="label">Embargos</div>
+          <div class="value label-num" id="kpi-embargos">—</div>
+          <div class="delta"><span id="kpi-embargos-change">—</span></div>
+        </div>
+
+        <!-- ── c3: Desembargos ── -->
+        <div class="card metric c3 subtle-border">
+          <div class="label">Desembargos</div>
+          <div class="value label-num" id="kpi-desembargos">—</div>
+          <div class="delta"><span id="kpi-desembargos-change">—</span></div>
+        </div>
+
+        <!-- ── c4: Requerimientos ── -->
+        <div class="card metric c4 subtle-border">
+          <div class="label">Requerimientos</div>
+          <div class="value label-num" id="kpi-requerimientos">—</div>
+          <div class="delta"><span id="kpi-requerimientos-change">—</span></div>
+        </div>
+
+        <!-- ── c5: Oficios panel ── -->
+        <div class="card officios c5 subtle-border">
+          <div class="head">
+            <div class="panel-title">Oficios</div>
+            <div class="small-legend">
+              <span><i class="dot yellow"></i>Coactivos</span>
+              <span><i class="dot orange"></i>Judiciales</span>
+            </div>
+          </div>
+          <div class="officios-divider"></div>
+          <div class="rows">
+            <div class="bar-row">
+              <div class="lbl">Embargos</div>
+              <div class="stackbar">
+                <div class="seg a label-num" id="bar-emb-coact">—</div>
+                <div class="seg b label-num" id="bar-emb-jud">—</div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="lbl">Desembargos</div>
+              <div class="stackbar">
+                <div class="seg a label-num" id="bar-des-coact">—</div>
+                <div class="seg b label-num" id="bar-des-jud">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── c6: Distribución de oficios ── -->
+        <div class="card line-card c6 subtle-border">
+          <div class="line-head">
+            <div class="panel-title">Distribución de oficios</div>
+            <div class="small-legend">
+              <span><i class="dot yellow"></i>Embargos</span>
+              <span><i class="dot orange"></i>Desembargos</span>
+            </div>
+          </div>
+          <div class="chart-wrap" style="height:215px"><canvas id="chart-distribucion"></canvas></div>
+        </div>
+
+        <!-- ── c7: Distribución por ubicación ── -->
+        <div class="card ub-card c7 subtle-border">
+          <div class="ub-head">
+            <div class="panel-title">Distribución por ubicación</div>
+            <select class="select-mini" id="select-ubicacion">
+              <option value="ciudad">Ciudad</option>
+              <option value="departamento">Departamento</option>
+            </select>
+          </div>
+          <div class="ub-body">
+            <div>
+              <div class="city-label" id="ubi-label">Ciudad</div>
+              <div class="city-name" id="top-city-name">—</div>
+              <div class="split-line"></div>
+              <div class="money-block">
+                <div class="big"><span class="money-yellow label-num" id="top-city-oficios">—</span> Oficios</div>
+                <div class="muted" id="top-city-pct">—</div>
+                <div class="big" style="margin-top:10px"><span class="money-yellow">$</span><span class="money-yellow label-num" id="top-city-monto">—</span></div>
+                <div class="muted">en total</div>
+              </div>
+            </div>
+            <div class="map-container" id="map-container">
+              <div class="map-tooltip" id="map-tooltip">
+                <strong id="map-tooltip-city">—</strong>
+                <span id="map-tooltip-count">— oficios</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── c8: Concentración ── -->
+        <div class="card conc-card c8 subtle-border">
+          <div class="conc-head">
+            <div class="panel-title">Concentración</div>
+            <select class="select-mini" id="select-concentracion" style="width:100px">
+              <option value="bancos">Bancos</option>
+              <option value="entidades">Entidades</option>
+            </select>
+          </div>
+          <div class="conc-top">
+            <div class="conc-left">
+              <div class="small">Top 3</div>
+              <div class="big" id="conc-title">Bancos</div>
+              <div class="divider"></div>
+              <div class="n label-num" id="total-activos">—</div>
+              <div class="cap">activos</div>
+            </div>
+            <div class="conc-donut-wrap" id="conc-donut-wrap"></div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Entidad</th>
+                <th style="width:90px">Oficios<span class="arrow-sort">↕</span></th>
+                <th style="width:100px">Participación<span class="arrow-sort">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="conc-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- ── c9: Demandados tipo ── -->
+        <div class="card dem-card c9 subtle-border">
+          <div class="panel-title" style="margin-bottom:6px">Demandados</div>
+          <div class="dem-flex">
+            <div class="dem-tipo-donut-wrap">
+              <canvas id="chart-dem-tipo" width="180" height="150"></canvas>
+              <div class="dem-donut-center">
+                <span class="dem-donut-val label-num" id="dem-tipo-total">—</span>
+                <span class="dem-donut-lbl">total</span>
+              </div>
+            </div>
+            <div class="legend-block" id="dem-tipo-legend"></div>
+          </div>
+        </div>
+
+        <!-- ── c10: Top Demandados ── -->
+        <div class="card dem2-card c10 subtle-border">
+          <div class="dem2-head panel-title">Demandados</div>
+          <div class="dem2-wrap">
+            <div class="dem2-donut-col">
+              <div class="dem2-donut-wrap">
+                <canvas id="chart-top-demandados" width="120" height="120"></canvas>
+                <div class="dem2-donut-center">
+                  <span class="dem2-donut-val label-num" id="total-demandados-count">—</span>
+                  <span class="dem2-donut-lbl">total</span>
+                </div>
+              </div>
+              <div class="top3-label">Top 3<br/>Demandados</div>
+            </div>
+            <div>
+              <div class="currency"><span class="label-num" id="monto-total-val">—</span> <small>totales</small></div>
+              <div class="dem2-divider"></div>
+              <div id="demandados-list"></div>
+            </div>
+          </div>
+          <div class="dollar-watermark">$</div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/dashboard.js?v=4"></script>
+</body>
+</html>
